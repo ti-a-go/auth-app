@@ -3,10 +3,13 @@ import { DocumentBuilder } from '@nestjs/swagger';
 export class Settings {
   static getSwaggerConfig() {
     return new DocumentBuilder()
-      .setTitle('Films Wishlist')
-      .setDescription('API to manage your films wishlist.')
+      .setTitle('Auth App')
+      .setDescription('API to manage user register and authentication.')
       .setVersion('1.0')
-      .addTag('films')
+      .addTag('auth')
+      .addTag('user')
+      .addTag('login')
+      .addTag('register')
       .build();
   }
 
