@@ -1,6 +1,6 @@
 services:
   api:
-    container_name: films-wishlist-api
+    container_name: auth-app-api
     build:
       context: .
       target: development
@@ -13,33 +13,33 @@ services:
     depends_on:
       - database
     networks:
-      - films-wishlist
+      - auth-app-network
     profiles:
       - app
     volumes:
       - .:/usr/src/app
 
   database:
-    container_name: films-wishlist-db
+    container_name: auth-app-db
     image: postgres:17
     environment:
       POSTGRES_USER: ${DATABASE_USERNAME}
       POSTGRES_PASSWORD: ${DATABASE_PASSWORD}
       POSTGRES_DB: ${DATABASE_NAME}
     volumes:
-      - pgdata:/var/lib/postgresql/data
+      - auth-app-pgdata:/var/lib/postgresql/data
     ports:
       - "5432:5432"
     expose:
       - "5432"
     networks:
-      - films-wishlist
+      - auth-app-network
     restart: unless-stopped
     profiles:
       - app
   
   test-api:
-    container_name: test-films-wishlist-api
+    container_name: test-auth-app-api
     build:
       context: .
       target: test
@@ -52,31 +52,31 @@ services:
     depends_on:
       - test-database
     networks:
-      - test-films-wishlist
+      - test-auth-app-network
     profiles:
       - e2e-test
 
   test-database:
-    container_name: test-films-wishlist-db
+    container_name: test-auth-app-db
     image: postgres:17
     environment:
       POSTGRES_USER: ${DATABASE_USERNAME}
       POSTGRES_PASSWORD: ${DATABASE_PASSWORD}
       POSTGRES_DB: ${DATABASE_NAME}
     volumes:
-      - testpgdata:/var/lib/postgresql/data
+      - auth-app-testpgdata:/var/lib/postgresql/data
     ports:
       - "5432:5432"
     expose:
       - "5432"
     networks:
-      - test-films-wishlist
+      - test-auth-app-network
     restart: unless-stopped
     profiles:
       - e2e-test
 
   pgadmin:
-    container_name: films-wishlist-pgadmin
+    container_name: auth-app-pgadmin
     image: dpage/pgadmin4
     environment:
       PGADMIN_DEFAULT_EMAIL: ${DB_ADMIN_EMAIL}
@@ -86,16 +86,16 @@ services:
     depends_on:
       - database
     networks:
-      - films-wishlist
+      - auth-app-network
     profiles:
       - debug
 
 networks:
-  films-wishlist:
+  auth-app-network:
     driver: bridge
-  test-films-wishlist:
+  test-auth-app-network:
     driver: bridge
 
 volumes:
-    pgdata:
-    testpgdata:
+    auth-app-pgdata:
+    auth-app-testpgdata:
