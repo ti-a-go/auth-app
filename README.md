@@ -2,7 +2,7 @@
 
 REST API to help you manage user registration and authentication.
 
-Github repository: [https://github.com/ti-a-go/films-wishlist](https://github.com/ti-a-go/films-wishlist)
+Github repository: [https://github.com/ti-a-go/auth-app](https://github.com/ti-a-go/auth-app)
 
 # How to run
 
@@ -51,7 +51,7 @@ curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.3/install.sh | bash
 
 ```sh
 # In the '.env' file, change the value of the DATABASE_HOST environment variable from this:
-DATABASE_HOST=films-wishlist-db
+DATABASE_HOST=auth-app-db
 
 # To this:
 DATABASE_HOST=localhojst
