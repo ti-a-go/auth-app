@@ -17,7 +17,7 @@ export const repositoryMockFactory: () => MockType<Repository<UserEntity>> =
     save: jest.fn((entity) => entity),
   }));
 
-describe('FilmsRepository', () => {
+describe('UserRepository', () => {
   let repository: UsersRepository;
   let typeOrmRepository: MockType<Repository<UserEntity>>;
 
