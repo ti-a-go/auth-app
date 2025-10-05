@@ -1,5 +1,5 @@
 {
-  "name": "films-wishlist",
+  "name": "auth-app",
   "version": "0.0.1",
   "description": "",
   "author": "",
@@ -25,7 +25,7 @@
     "docker": "docker compose --profile app up --force-recreate",
     "docker:down": "docker compose --profile app down -v",
     "docker:build": "docker compose --profile app up --force-recreate --build",
-    "ci": "sudo chown -R $USER /home/tiago/films-wishlist/dist && npm run build && npm run format && npm run lint && npm run test",
+    "ci": "sudo chown -R $USER /home/tiago/auth-app/dist && npm run build && npm run format && npm run lint && npm run test",
     "reset": "rm -rf node_modules && npm i"
   },
   "dependencies": {
